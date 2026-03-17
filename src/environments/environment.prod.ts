@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR_RAILWAY_URL'  // we will fill this after Railway deployment
+  apiUrl: 'https://smartdoc-backend-production-5f39.up.railway.app'
 };
