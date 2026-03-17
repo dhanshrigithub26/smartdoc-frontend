@@ -1,0 +1,64 @@
+.page-container {
+  padding: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.page-container h2 {
+  font-size: 22px;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+}
+.note-form {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.note-form input, .note-form textarea {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  resize: vertical;
+}
+.note-form input:focus, .note-form textarea:focus { border-color: #3b82f6; }
+.btn-add {
+  padding: 10px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.btn-add:hover { background: #2563eb; }
+.note-card {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.note-header h4 { margin: 0; color: #1a1a2e; }
+.btn-delete {
+  padding: 5px 12px;
+  background: #fdecea;
+  color: #c0392b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.note-card p { color: #555; margin: 0; font-size: 14px; }
+.empty-msg { color: #888; text-align: center; margin-top: 40px; }

@@ -1,0 +1,82 @@
+<div class="dashboard-wrapper">
+
+  <!-- NAVBAR COMPONENT -->
+  <app-navbar></app-navbar>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TABS -->
+    <div class="tab-bar">
+      <button class="tab-btn" [class.active]="activeTab==='documents'" (click)="activeTab='documents'">
+        📁 Documents
+      </button>
+      <button class="tab-btn" [class.active]="activeTab==='notes'" (click)="activeTab='notes'">
+        📝 Notes
+      </button>
+    </div>
+
+    <!-- DOCUMENTS TAB -->
+    <div *ngIf="activeTab==='documents'">
+      <div class="section-header">
+        <h2>My Documents</h2>
+      </div>
+
+      <div class="upload-card">
+        <label class="file-label">
+          <input type="file" (change)="onFileSelected($event)" #fileInput hidden />
+          <span class="file-btn" (click)="fileInput.click()">
+            📎 {{ selectedFile ? selectedFile.name : 'Choose File' }}
+          </span>
+        </label>
+        <button class="btn-upload" (click)="uploadDocument()">Upload</button>
+        <span class="upload-msg" *ngIf="uploadMessage">{{ uploadMessage }}</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="doc-card" *ngFor="let doc of documents">
+          <div class="doc-icon">📄</div>
+          <div class="doc-details">
+            <p class="doc-name">{{ doc.fileName }}</p>
+            <p class="doc-meta">{{ (doc.fileSize / 1024).toFixed(1) }} KB</p>
+          </div>
+          <div class="doc-actions">
+            <a [href]="doc.fileUrl" target="_blank" class="btn-view">View</a>
+            <button class="btn-delete" (click)="deleteDocument(doc.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+      <p class="empty-state" *ngIf="documents.length === 0">
+        📭 No documents uploaded yet. Upload your first file!
+      </p>
+    </div>
+
+    <!-- NOTES TAB -->
+    <div *ngIf="activeTab==='notes'">
+      <div class="section-header">
+        <h2>My Notes</h2>
+      </div>
+
+      <div class="note-form-card">
+        <input class="note-input" [(ngModel)]="noteTitle" type="text" placeholder="Note title..." />
+        <textarea class="note-textarea" [(ngModel)]="noteContent" placeholder="Write your note here..." rows="4"></textarea>
+        <button class="btn-add-note" (click)="createNote()">+ Add Note</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card" *ngFor="let note of notes">
+          <div class="note-card-header">
+            <h4>{{ note.title }}</h4>
+            <button class="btn-delete-note" (click)="deleteNote(note.id!)">✕</button>
+          </div>
+          <p class="note-body">{{ note.content }}</p>
+          <span class="note-date">{{ note.createdAt | date:'mediumDate' }}</span>
+        </div>
+      </div>
+      <p class="empty-state" *ngIf="notes.length === 0">
+        📝 No notes yet. Create your first note!
+      </p>
+    </div>
+
+  </div>
+</div>

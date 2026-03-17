@@ -1,0 +1,23 @@
+<div class="page-container">
+  <h2>My Documents</h2>
+
+  <div class="upload-section">
+    <input type="file" (change)="onFileSelected($event)" #fileInput />
+    <button class="btn-upload" (click)="uploadDocument()">Upload File</button>
+    <span class="message" *ngIf="message">{{ message }}</span>
+  </div>
+
+  <div class="document-list">
+    <div class="document-card" *ngFor="let doc of documents">
+      <div class="doc-info">
+        <span class="doc-name">📄 {{ doc.fileName }}</span>
+        <span class="doc-size">{{ (doc.fileSize / 1024).toFixed(1) }} KB</span>
+      </div>
+      <div class="doc-actions">
+        <a [href]="doc.fileUrl" target="_blank" class="btn-view">View</a>
+        <button class="btn-delete" (click)="deleteDocument(doc.id)">Delete</button>
+      </div>
+    </div>
+    <p class="empty-msg" *ngIf="documents.length === 0">No documents uploaded yet.</p>
+  </div>
+</div>
